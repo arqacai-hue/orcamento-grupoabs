@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Orçamento Grupo ABS</title>
+<meta name="claude:search" content="Formulário de orçamento de instalação de ar-condicionado split para clientes. A pessoa escolhe a potência em BTUs, onde fica a condensadora e se já tem ponto elétrico, e vê na hora o valor da mão de obra e a lista do material, que é cobrado à parte. No fim envia o orçamento pronto pelo WhatsApp. Visual azul-marinho com detalhes em azul-claro e vermelho, parecido com uma calculadora de orçamento.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: direto, confiável, de prestador de serviço local; fala como o Elder falaria no WhatsApp.
+   IDEA: a ficha de orçamento que o técnico preenche na prancheta, virando um recibo ao lado.
+   PICTURE: o próprio formulário + o recibo ao vivo com o total grande.
+   COLOUR/TYPE: azul-marinho ABS dominante, azul-claro de apoio, vermelho do logo como acento; Barlow Condensed + Barlow.
+   LAYOUT: faixa da marca no topo; formulário à esquerda, recibo fixo à direita; no celular empilha e ganha barra de total no rodapé. */
+:root{color-scheme:light dark;--bg:light-dark(#eef3f9,#07152b);--card:light-dark(#fff,#0d2242);--ink:light-dark(#0b1d36,#e8f0fb);--mute:light-dark(#5a6b82,#9db0c9);--line:light-dark(#d6e0ec,#1e3a63);--navy:#0b3a78;--sky:#22a6e0;--red:#e2312d;--chip:light-dark(#f3f7fc,#102a50)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip;padding-bottom:84px}
+h1,h2,h3{font-family:"Barlow Condensed",Barlow,sans-serif;line-height:1.05;margin:0;text-wrap:balance}
+input,select,button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+.money{white-space:nowrap;font-variant-numeric:tabular-nums}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--navy);color:#fff;padding:22px max(5vw,16px) 64px;position:relative;overflow:hidden}
+.top::after{content:"";position:absolute;left:-10%;right:-10%;bottom:-60px;height:120px;background:var(--bg);border-radius:50% 50% 0 0/100% 100% 0 0}
+.top .swoosh{position:absolute;right:-40px;top:-20px;width:420px;opacity:.18;pointer-events:none}
+.brand{display:flex;align-items:center;gap:14px;max-width:1240px;margin:0 auto}
+.brand svg{flex:none;width:64px;height:64px}
+.brand b{display:block;font:700 15px/1.1 "Barlow Condensed",sans-serif;letter-spacing:.02em}
+.brand span{font-size:14px;opacity:.85}
+.hero{max-width:1240px;margin:22px auto 0;position:relative;z-index:1}
+.hero h1{font-size:clamp(32px,5vw,48px);font-weight:800}
+.hero p{margin:8px 0 0;max-width:60ch;opacity:.9;font-size:17px}
+</style>
+<header class="top">
+  <svg class="swoosh" viewBox="0 0 420 200" aria-hidden="true"><path d="M0 150 C120 40 260 30 420 70 L420 100 C270 60 140 80 0 180Z" fill="#fff"/><path d="M0 120 C130 10 280 0 420 40 L420 58 C280 22 140 40 0 140Z" fill="#e2312d"/></svg>
+  <div class="brand">
+    <svg viewBox="0 0 64 64" role="img" aria-label="Grupo ABS">
+      <circle cx="32" cy="32" r="31" fill="#0a2f63" stroke="#fff" stroke-width="2"/>
+      <text x="32" y="22" text-anchor="middle" font-family="Barlow Condensed,sans-serif" font-weight="700" font-size="8" fill="#fff">GRUPO</text>
+      <path d="M38 17 C44 13 52 13 56 15 L56 17 C51 16 44 16 38 19Z" fill="#e2312d"/>
+      <text x="32" y="40" text-anchor="middle" font-family="Barlow Condensed,sans-serif" font-weight="800" font-size="21" fill="#22a6e0">ABS</text>
+      <text x="32" y="49" text-anchor="middle" font-family="Barlow,sans-serif" font-weight="600" font-size="5.6" fill="#fff">CLIMATIZAÇÃO</text>
+    </svg>
+    <div><b>GRUPO ABS</b><span>Climatização · instalação e manutenção de ar-condicionado</span></div>
+  </div>
+  <div class="hero">
+    <h1>Seu orçamento de instalação em 1 minuto</h1>
+    <p>Responda as perguntas abaixo e veja na hora o valor da mão de obra e a lista do material necessário. No final é só tocar em enviar que o orçamento chega no nosso WhatsApp.</p>
+  </div>
+</header>
+
+<style>
+.wrap{max-width:1240px;margin:-34px auto 0;padding:0 max(5vw,16px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,400px);gap:24px;align-items:start;position:relative;z-index:2}
+.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:clamp(18px,3vw,26px);box-shadow:0 10px 30px -18px rgba(11,58,120,.45)}
+.box+.box{margin-top:18px}
+.box h2{font-size:26px;font-weight:700;margin-bottom:4px}
+.hint{color:var(--mute);font-size:14px;margin:0 0 14px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+label.f{display:block;font-weight:600;font-size:15px;margin-bottom:6px}
+.in{width:100%;height:48px;border:1.5px solid var(--line);border-radius:10px;padding:0 14px;background:var(--chip);font-size:16px}
+.q{margin-top:18px}
+.q>p{font-weight:600;margin:0 0 8px;font-size:15px}
+.q>p small{font-weight:400;color:var(--mute)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{position:relative}
+.chips input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.chips span{display:flex;flex-direction:column;justify-content:center;min-height:44px;padding:8px 14px;border:1.5px solid var(--line);border-radius:10px;background:var(--chip);font-weight:600;font-size:15px;cursor:pointer;transition:border-color .15s,background .15s}
+.chips span small{font-weight:400;color:var(--mute);font-size:13px}
+.chips input:checked+span{border-color:var(--sky);background:color-mix(in srgb,var(--sky) 14%,var(--card));box-shadow:inset 0 0 0 1px var(--sky)}
+.chips input:focus-visible+span{outline:3px solid var(--sky);outline-offset:2px}
+.step{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.step button{width:48px;height:48px;border-radius:10px;border:1.5px solid var(--line);background:var(--chip);font-size:22px;font-weight:700;cursor:pointer}
+.step input{width:84px;text-align:center;font-weight:700}
+.step .unit{font-weight:600}
+.chk{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:15px;cursor:pointer}
+.chk input{width:20px;height:20px;accent-color:var(--sky)}
+.ap{border-top:1px solid var(--line);padding-top:18px;margin-top:18px}
+.ap:first-of-type{border-top:0;padding-top:0;margin-top:0}
+.aph{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.aph h3{font-size:22px;color:var(--sky)}
+.rm{border:0;background:none;color:var(--red);font-weight:600;cursor:pointer;min-height:44px;padding:0 6px}
+.add{width:100%;min-height:52px;margin-top:20px;border:2px dashed var(--sky);border-radius:12px;background:transparent;color:var(--sky);font-weight:700;font-size:16px;cursor:pointer}
+.add:hover{background:color-mix(in srgb,var(--sky) 8%,transparent)}
+@media(max-width:860px){.wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.row{grid-template-columns:minmax(0,1fr)}}
+</style>
+<main class="wrap">
+  <form id="form" novalidate>
+    <section class="box">
+      <h2>Seus dados</h2>
+      <p class="hint">Para o Elder saber de quem é o orçamento.</p>
+      <div class="row">
+        <div><label class="f" for="nome">Seu nome</label><input class="in" id="nome" autocomplete="name" placeholder="Ex.: Márcia Santos"></div>
+        <div><label class="f" for="bairro">Bairro e cidade</label><input class="in" id="bairro" placeholder="Ex.: Candeias, Vitória da Conquista"></div>
+      </div>
+    </section>
+    <section class="box">
+      <h2>Seus aparelhos</h2>
+      <p class="hint">Se for instalar mais de um, adicione cada um separado.</p>
+      <div id="aps"></div>
+      <button type="button" class="add" id="add">+ Adicionar outro aparelho</button>
+    </section>
+  </form>
+
+<style>
+.rec{position:sticky;top:16px;padding:0;overflow:hidden}
+.rec .hd{background:var(--navy);color:#fff;padding:18px 22px}
+.rec .hd p{margin:0;font-size:14px;opacity:.85}
+.rec .tot{font:800 clamp(40px,7vw,54px)/1 "Barlow Condensed",sans-serif;margin-top:4px}
+.rec .split{display:flex;gap:18px;margin-top:10px;font-size:14px;flex-wrap:wrap}
+.rec .split b{display:block;font-size:17px}
+.rec .bd{padding:16px 22px 22px}
+.lin{display:flex;justify-content:space-between;gap:12px;padding:5px 0;font-size:15px;border-bottom:1px dashed var(--line)}
+.lin span:first-child{color:var(--mute)}
+.lin.t{font-weight:700;color:var(--ink);border-bottom:0;padding-top:12px}
+.lin.t span:first-child{color:var(--ink)}
+.apt{font:700 18px "Barlow Condensed",sans-serif;margin:14px 0 4px;color:var(--sky)}
+.apt:first-child{margin-top:0}
+.matl{margin:10px 0 4px;padding:12px 14px;border-radius:10px;background:var(--chip);border:1px solid var(--line);font-size:14px}
+.matl em{display:inline-block;font-style:normal;font-size:12px;font-weight:700;color:#fff;background:var(--navy);padding:2px 8px;border-radius:99px;margin-left:4px}
+.mq{margin:6px 0 0;color:var(--mute);font-size:13px}
+.matl ul{margin:8px 0 0;padding-left:18px;color:var(--mute)}
+.warn{margin:14px 0 0;padding:12px 14px;border-radius:10px;background:color-mix(in srgb,var(--red) 10%,var(--card));border-left:4px solid var(--red);font-size:14px}
+.warn ul{margin:6px 0 0;padding-left:18px}
+.wa{display:flex;align-items:center;justify-content:center;gap:10px;min-height:54px;margin-top:18px;border-radius:12px;background:#1fa855;color:#fff;font-weight:700;font-size:17px;text-decoration:none}
+.wa:hover{background:#178f47}
+.cp{width:100%;min-height:46px;margin-top:10px;border-radius:12px;border:1.5px solid var(--line);background:var(--chip);font-weight:600;cursor:pointer}
+.fine{color:var(--mute);font-size:13px;margin:12px 0 0}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:5;display:none;align-items:center;justify-content:space-between;gap:12px;padding:12px max(5vw,16px);background:var(--navy);color:#fff;box-shadow:0 -6px 20px rgba(0,0,0,.2)}
+.bar b{font:800 26px "Barlow Condensed",sans-serif}
+.bar small{display:block;font-size:12px;opacity:.85}
+.bar a{background:#1fa855;color:#fff;text-decoration:none;font-weight:700;padding:12px 16px;border-radius:10px;white-space:nowrap}
+@media(max-width:860px){.rec{position:static}.bar{display:flex}}
+</style>
+  <aside class="box rec" id="resumo" aria-live="polite">
+    <div class="hd">
+      <p>Valor da mão de obra</p>
+      <div class="tot money" id="tot">R$ 0</div>
+      <div class="split"><div>Material<b>Calculado à parte</b></div></div>
+    </div>
+    <div class="bd">
+      <div id="itens"></div>
+      <div id="avisos"></div>
+      <a class="wa" id="wa" href="#" target="_blank" rel="noopener">
+        <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5 0a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7a2.8 2.8 0 0 0 1.8-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3Z"/></svg>
+        Enviar orçamento no WhatsApp
+      </a>
+      <button type="button" class="cp" id="cp">Copiar orçamento</button>
+      <p class="fine">O valor acima é só da mão de obra. O material é calculado à parte, de acordo com o local, e o valor final é confirmado pelo Elder na visita técnica. Orçamento válido por <span id="val">7</span> dias. WhatsApp: (77) 98803-2978.</p>
+    </div>
+  </aside>
+</main>
+
+<div class="bar" id="bar"><div><small>Mão de obra · material à parte</small><b class="money" id="btot">R$ 0</b></div><a href="#resumo">Ver orçamento</a></div>
+
+<script>
+{
+/* ===== TABELA DE PREÇOS (editar aqui) ===== */
+const CFG={
+  whats:'5577988032978',
+  empresa:'Grupo ABS',
+  validade:7,
+  btus:[
+    {id:'9',  nome:'9.000 BTUs',  mo:300, tubo:85,  cabo:10},
+    {id:'12', nome:'12.000 BTUs', mo:300, tubo:85,  cabo:10},
+    {id:'18', nome:'18.000 BTUs', mo:400, tubo:100, cabo:12},
+    {id:'24', nome:'24.000 BTUs', mo:500, tubo:130, cabo:14},
+    {id:'30', nome:'30.000 BTUs', mo:600, tubo:160, cabo:16},
+    {id:'36', nome:'36.000 BTUs', mo:650, tubo:170, cabo:16}
+  ],
+  dreno:4,          // mangueira de dreno, por metro
+  fita:20,          // fita PVC, isolamento e acabamento, por aparelho
+  suporte:90,       // par de suportes da condensadora (parede)
+  calco:40,         // calços de borracha (chão ou laje)
+  gasAcima:5,       // metros já cobertos pelo gás de fábrica
+  gasMetro:30,      // carga de gás extra, por metro acima disso
+  canaleta:25,      // canaleta de acabamento, por metro
+  eletrica:150,     // ponto elétrico novo (disjuntor + cabo até o quadro)
+  altura:150,       // taxa para fachada alta (acima do 2º andar)
+  metrosPadrao:3    // usado quando o cliente não sabe a distância
+};
+/* ========================================== */
+
+const $=s=>document.querySelector(s);
+const brl=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let seq=0;
+const novo=()=>({id:++seq,btu:'12',m:3,nsei:false,loc:'parede',ele:'tem',acab:'aparente'});
+let aps=[novo()];
+
+const chips=(name,val,opts)=>`<div class="chips">${opts.map(o=>`<label><input type="radio" name="${name}" value="${o[0]}" ${o[0]===val?'checked':''}><span>${o[1]}${o[2]?`<small>${o[2]}</small>`:''}</span></label>`).join('')}</div>`;
+
+function renderAps(){
+  $('#aps').innerHTML=aps.map((a,i)=>`
+  <div class="ap" data-id="${a.id}">
+    <div class="aph"><h3>Aparelho ${i+1}</h3>${aps.length>1?`<button type="button" class="rm" data-rm="${a.id}">Remover</button>`:''}</div>
+    <div class="q"><p>Potência do aparelho</p>${chips('btu'+a.id,a.btu,CFG.btus.map(b=>[b.id,b.nome]))}</div>
+    <div class="q"><p>Onde vai ficar a parte de fora (condensadora)?</p>${chips('loc'+a.id,a.loc,[['chao','No chão ou na laje'],['parede','Na parede','térreo ou até o 2º andar'],['alta','Fachada alta','acima do 2º andar']])}</div>
+    <div class="q"><p>Já tem tomada ou ponto elétrico para o ar?</p>${chips('ele'+a.id,a.ele,[['tem','Já tem'],['precisa','Precisa fazer'],['naosei','Não sei']])}</div>
+  </div>`).join('');
+}
+
+function calc(a){
+  const b=CFG.btus.find(x=>x.id===a.btu);
+  const mo=[['Mão de obra da instalação',b.mo]];
+  const mat=['Tubulação de cobre isolada','Cabo elétrico PP','Mangueira de dreno','Fita, isolamento e acabamento'];
+  mat.push(a.loc==='chao'?'Calços de borracha da condensadora':'Par de suportes da condensadora');
+  if(a.ele==='precisa')mo.push(['Ponto elétrico novo (disjuntor e cabo)',CFG.eletrica]);
+  if(a.loc==='alta')mo.push(['Taxa de instalação em altura',CFG.altura]);
+  const av=[];
+  if(a.loc==='alta')av.push('fachada alta pode precisar de andaime ou rapel, a confirmar na visita');
+  if(a.ele==='naosei')av.push('o ponto elétrico não está incluído; se precisar, acrescenta '+brl(CFG.eletrica));
+  const sum=l=>l.reduce((s,x)=>s+x[1],0);
+  return{b,mo,mat,av,tmo:sum(mo)};
+}
+
+function update(){
+  const rs=aps.map(calc);
+  const tot=rs.reduce((s,r)=>s+r.tmo,0);
+  $('#tot').textContent=brl(tot);$('#btot').textContent=brl(tot);
+  $('#itens').innerHTML=rs.map((r,i)=>`<div class="apt">Aparelho ${i+1} · Split ${esc(r.b.nome)}</div>${r.mo.map(l=>`<div class="lin"><span>${esc(l[0])}</span><span class="money">${brl(l[1])}</span></div>`).join('')}<div class="lin t"><span>Mão de obra</span><span class="money">${brl(r.tmo)}</span></div><div class="matl"><b>Material necessário</b> <em>valor calculado à parte</em><p class="mq">A quantidade depende da distância e do local da instalação.</p><ul>${r.mat.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`).join('');
+  const avs=rs.flatMap((r,i)=>r.av.map(t=>(aps.length>1?`Aparelho ${i+1}: `:'')+t));
+  $('#avisos').innerHTML=avs.length?`<div class="warn"><b>Para confirmar na visita</b><ul>${avs.map(t=>`<li>${esc(t)}</li>`).join('')}</ul></div>`:'';
+  const nome=$('#nome').value.trim(),bairro=$('#bairro').value.trim();
+  let t=`Olá, Elder! Fiz o orçamento pelo link do ${CFG.empresa}.\n\n`;
+  if(nome)t+=`*Cliente:* ${nome}\n`;
+  if(bairro)t+=`*Local:* ${bairro}\n`;
+  rs.forEach((r,i)=>{
+    const a=aps[i];
+    t+=`\n*Aparelho ${i+1}: Split ${r.b.nome}*\n`;
+    t+=`Condensadora: ${{chao:'chão/laje',parede:'parede',alta:'fachada alta'}[a.loc]}\n`;
+    r.mo.forEach(l=>t+=`• ${l[0]}: ${brl(l[1])}\n`);
+    t+=`Material necessário (calculado à parte, conforme distância e local):\n${r.mat.map(x=>'  - '+x).join('\n')}\n`;
+  });
+  t+=`\n*MÃO DE OBRA: ${brl(tot)}*\n_O material é calculado à parte e não está incluído nesse valor._\n`;
+  if(avs.length)t+=`\n_Para confirmar na visita:_\n${avs.map(x=>'- '+x).join('\n')}\n`;
+  t+=`\nValor da mão de obra confirmado na visita técnica. Válido por ${CFG.validade} dias.`;
+  $('#wa').href=`https://wa.me/${CFG.whats}?text=${encodeURIComponent(t)}`;
+  $('#bar a').dataset.t=t;window.__txt=t;
+  try{localStorage.setItem('abs-orc',JSON.stringify({nome,bairro,aps}))}catch(e){}
+}
+
+const find=el=>aps.find(a=>a.id===+el.closest('.ap').dataset.id);
+$('#aps').addEventListener('change',e=>{
+  const el=e.target,a=find(el);if(!a)return;
+  if(el.type==='radio')a[el.name.replace(/\d+$/,'')]=el.value;
+  if(el.hasAttribute('data-nsei')){a.nsei=el.checked;el.closest('.q').querySelector('[data-m]').disabled=el.checked}
+  if(el.hasAttribute('data-m')){a.m=Math.max(1,Math.min(40,Math.round(+el.value)||1));el.value=a.m}
+  update();
+});
+$('#aps').addEventListener('input',e=>{if(e.target.hasAttribute('data-m')){const a=find(e.target);a.m=+e.target.value||1;update()}});
+$('#aps').addEventListener('click',e=>{
+  const d=e.target.closest('[data-d]'),rm=e.target.closest('[data-rm]');
+  if(d){const a=find(d);if(a.nsei)return;a.m=Math.max(1,Math.min(40,(+a.m||1)+ +d.dataset.d));d.parentElement.querySelector('[data-m]').value=a.m;update()}
+  if(rm){aps=aps.filter(a=>a.id!==+rm.dataset.rm);renderAps();update()}
+});
+$('#add').addEventListener('click',()=>{aps.push(novo());renderAps();update();document.querySelector('.ap:last-of-type')?.scrollIntoView({behavior:'smooth',block:'start'})});
+$('#nome').addEventListener('input',update);$('#bairro').addEventListener('input',update);
+$('#form').addEventListener('submit',e=>e.preventDefault());
+$('#cp').addEventListener('click',async()=>{const b=$('#cp');try{await navigator.clipboard.writeText(window.__txt);b.textContent='Orçamento copiado ✓'}catch(e){b.textContent='Não deu para copiar aqui'}setTimeout(()=>b.textContent='Copiar orçamento',2200)});
+$('#val').textContent=CFG.validade;
+
+try{const s=JSON.parse(localStorage.getItem('abs-orc')||'null');if(s&&Array.isArray(s.aps)&&s.aps.length){$('#nome').value=s.nome||'';$('#bairro').value=s.bairro||'';aps=s.aps.map(a=>({...novo(),...a,id:++seq}))}}catch(e){}
+renderAps();update();
+}
+</script>
+</body>
+</html>
